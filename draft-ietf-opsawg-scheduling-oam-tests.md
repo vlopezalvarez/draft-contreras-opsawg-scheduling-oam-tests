@@ -62,9 +62,9 @@ informative:
 
 --- abstract
 
-This document defines two YANG Data Models to support scheduled network diagnosis using Operations,
-Administration, and Maintenance (OAM) tests. This document defines both 'oam-unitary-test' and
-'oam-sequence-test' YANG modules to manage the lifecycle of network diagnosis procedures, intended
+This document defines a YANG Data Model to support scheduled network diagnosis using Operations,
+Administration, and Maintenance (OAM) tests. The data model comprises two YANG modules ("oam-unitary-test" and
+"oam-sequence-test") used to manage the lifecycle of network diagnosis procedures, intended
 for use by external management and orchestration systems (including SDN controllers and network
 orchestrators), rather than by individual network nodes.
 
@@ -84,7 +84,7 @@ active and hybrid OAM mechanisms, as scheduling tests generally implies the gene
 OAM traffic. Passive OAM mechanisms are not the focus of this work.
 
 Specifically, OAM functions provide the means to identify and isolate faults, measure and report the
-network performance (see section 4.2, {{?RFC6632}}). For example, {{!RFC5860}} defines the three main
+network performance (see {{Section 4.2 of ?RFC6632}}). For example, {{!RFC5860}} defines the three main
 areas involved in OAM:
 
 * Fault management, which allows network operators quickly identify and isolate faults in the network.
@@ -99,7 +99,7 @@ areas involved in OAM:
    and tampering.
 
 {{?RFC7276}} presents OAM tools for detecting and isolating failures in networks and for performance
-monitoring, some examples are:
+monitoring. Some examples of such tools are:
 
 * Continuity Check: This function verifies that a path exists between two points in a network and
    that the path is operational. Some technologies following this approach are Y.1731 Continuity
@@ -107,21 +107,21 @@ monitoring, some examples are:
 
 * Loopback: This function allows a device to loop back a received packet back to the sender for
    diagnostic purposes. There are multiple technologies for this function, like IP Ping {{?RFC0792}},
-   {{?RFC4443}}, VCCV Ping {{?RFC5085}}, LSP Ping {{?RFC4379}} or Ethernet Loopback {{IEEE-8021Q}}.
+   {{?RFC4443}}, VCCV Ping {{?RFC5085}}, LSP Ping {{?RFC4379}}, or Ethernet Loopback {{IEEE-8021Q}}.
 
 * Link Trace: This function allows a network operator to trace a path through a network from one
-   device to another. Some technologies following this approach are Y.1731 Linktrace {{ITU-T-Y1731}}
-   or IP traceroute {{?RFC0792}}, {{?RFC4443}}.
+   endpoint to another. Some technologies following this approach are Y.1731 Linktrace {{ITU-T-Y1731}}
+   or IP traceroute {{?RFC0792}} {{?RFC4443}}.
 
 * Performance Monitoring: This function allows a network operator to monitor the performance of a
    network and to identify and diagnose performance issues. Protocols like TWAMP {{?RFC5357}}, STAMP
    {{?RFC8762}}, Alternative Marking {{?RFC9341}}, IOAM (In Situ OAM) {{?RFC9197}}, or Y.1731 DMM/SLM
    {{ITU-T-Y1731}} can obtain performance measurements.
 
-More recently, Incident Management {{?I-D.ietf-nmop-network-incident-yang}} focuses on
+Incident Management {{?I-D.ietf-nmop-network-incident-yang}} focuses on
 the network incident diagnosis, which can be favored by dynamic invocation of OAM tests.
 
-{{?RFC8531}}, {{?RFC8532}}, {{?RFC8533}} defined YANG models for OAM technologies:
+{{?RFC8531}}, {{?RFC8532}}, and {{?RFC8533}} define YANG data models for OAM technologies:
 
 o {{?RFC8531}} "A YANG Data Model for Connection Oriented OAM": defines
    a YANG data model for connection-oriented OAM protocols.  The main
@@ -141,11 +141,11 @@ o {{?RFC8533}} "A YANG Data Model for Retrieval Methods for the Management of OA
    {{?RFC4443}}, and LSP Ping {{?RFC8029}}.
 
 These OAM related YANG data models at the device level defined parameters required for each of the
-different tests that are used in network elements today. This work aims to reuse and build upon
-existing YANG models for OAM technologies, such as those defined in {{?RFC8531}}, {{?RFC8532}},
+different tests that are used in network elements. This work aims to reuse and build upon
+existing YANG data models for OAM technologies, such as those defined in {{?RFC8531}}, {{?RFC8532}},
 and {{?RFC8533}}. By leveraging these foundational models, this document specifies two Network
 Models {{!RFC8969}} for scheduling and coordinating sequences of OAM tests, enabling more advanced
-and automated network diagnosis procedures. In addition to reusing the device-level OAM YANG models
+and automated network diagnosis procedures. In addition to reusing the device-level OAM YANG data models
 from {{?RFC8531}}, {{?RFC8532}}, and {{?RFC8533}}, this document builds upon the generic scheduling
 framework defined in {{!RFC9922}}. The `ietf-schedule` module provides reusable groupings and
 mechanisms for specifying periods of time, recurrence rules, and scheduling status. These constructs
@@ -182,13 +182,13 @@ o OAM sequence test: An ordered collection of OAM unitary test steps that share 
 
 Tree diagrams used in this document follow the notation defined in {{!RFC8340}}.
 
-This document adopts the OAM characterization defined in {{!RFC10014}}:
+This document adopts the OAM characterization defined in {{!RFC10014}}, in particular:
 
-o Active OAM – uses dedicated OAM packets to assess network performance or verify continuity.
+o Active OAM: uses dedicated OAM packets to assess network performance or verify continuity.
 
-o Passive OAM – observes existing data traffic without injecting OAM packets.
+o Passive OAM: observes existing data traffic without injecting OAM packets.
 
-o Hybrid OAM – combines active and passive methods.
+o Hybrid OAM: combines active and passive methods.
 
 The use of the terms in-band and out-of-band is avoided in this document, consistent with {{!RFC10014}}.
 
